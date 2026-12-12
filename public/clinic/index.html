@@ -335,8 +335,8 @@ main{max-width:760px;margin:-40px auto 40px;padding:0 16px}
 if (location.hash.startsWith("#card=") && new URLSearchParams(location.search).get("view") !== "patients") {
   location.replace("/clinic/?view=patients" + location.hash);
 }
-const CLINIC = "عيادة الدكتور سليم أندراوس", CLINIC_PHONE = "0750 781 6500";
-const LH = { name: "عيادة د. سليم أندراوس لطب الأسنان", doc: "د. سليم أندراوس · بكالوريوس طب وجراحة الفم والأسنان · ماجستير الأشعة الفموية والوجهية", addr: "دهوك - كي ار او - بناية جرزات شيركو، الطابق الأول", phones: "0750 781 6500 · 0778 166 5000", mail: "clinic@doctorsaleem.com · dr.saleemo@gmail.com", web: "www.doctorsaleem.com" };
+const CLINIC = "عيادة الدكتور سليم اندراوس", CLINIC_PHONE = "0750 781 6500";
+const LH = { name: "عيادة د. سليم اندراوس لطب الأسنان", doc: "د. سليم اندراوس · بكالوريوس طب وجراحة الفم والأسنان · ماجستير الأشعة الفموية والوجهية", addr: "دهوك - كي ار او - بناية جرزات شيركو، الطابق الأول", phones: "0750 781 6500 · 0778 166 5000", mail: "clinic@doctorsaleem.com · dr.saleemo@gmail.com", web: "www.doctorsaleem.com" };
 const lhContact = () => `<span>📍 ${LH.addr}</span><span>📞 <bdi dir="ltr">${LH.phones}</bdi></span><span>✉ <bdi dir="ltr">${LH.mail}</bdi></span><span>🌐 <bdi dir="ltr">${LH.web}</bdi></span>`;
 const WD = ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 const $ = (id) => document.getElementById(id);
@@ -956,9 +956,9 @@ const waNumber = (raw) => {
   return out.find((n) => /^9647\d{9}$/.test(n)) || out[0] || "";
 };
 const TPL = {
-  remind: "مرحبًا {الاسم} 🌷\nمرّت فترة منذ آخر زيارة لك لعيادة د. سليم أندراوس لطب الأسنان. ننصح بفحص دوري كل 6 أشهر للاطمئنان على صحة أسنانك ولاكتشاف أي مشكلة مبكرًا.\nللحجز ردّ على هذه الرسالة.\n\n— — —\n\nسلاڤ {الاسم} 🌷\nدەمەکێ درێژ ژ دویماهیک سەرەدانا تە بۆ کلینیکا د. سەلیم ئەندراوس یا ددانان بوری. ئەم ئامۆژگاریێ دکەین هەر 6 هەیڤان جارەکێ پشکنینا ددانان بکەی، دا ساخلەمیا ددانێن تە بهێتە پاراستن و هەر کێشەیەک زوو بهێتە دیتن.\nبۆ ڕاگرتنا دەمەکی ڤێ نامەیێ بەرسڤ بدە.\n\nعيادة د. سليم أندراوس — دهوك | کلینیکا د. سەلیم ئەندراوس — دهۆک",
-  offer: "مرحبًا {الاسم} 🌟\nيسرّ عيادة د. سليم أندراوس لطب الأسنان إعلامكم بعرض خاص: [اكتب العرض هنا بالعربي]\nللحجز ردّ على هذه الرسالة.\n\n— — —\n\nسلاڤ {الاسم} 🌟\nکلینیکا د. سەلیم ئەندراوس ئۆفەرەکا تایبەت پێشکێش دکەت: [ئۆفەرێ ل ڤێرە بە کوردی بنڤیسە]\nبۆ ڕاگرتنا دەمەکی ڤێ نامەیێ بەرسڤ بدە.\n\nعيادة د. سليم أندراوس — دهوك | کلینیکا د. سەلیم ئەندراوس — دهۆک",
-  news: "مرحبًا {الاسم} 👋\nنودّ إعلامكم بـ: [اكتب الخبر أو التحديث بالعربي]\n\n— — —\n\nسلاڤ {الاسم} 👋\nدڤێت ئاگەهداریێ بدەینە تە: [ڤێرە بە کوردی بنڤیسە]\n\nعيادة د. سليم أندراوس — دهوك | کلینیکا د. سەلیم ئەندراوس — دهۆک",
+  remind: "مرحبًا {الاسم} 🌷\nمرّت فترة منذ آخر زيارة لك لعيادة د. سليم اندراوس لطب الأسنان. ننصح بفحص دوري كل 6 أشهر للاطمئنان على صحة أسنانك ولاكتشاف أي مشكلة مبكرًا.\nللحجز ردّ على هذه الرسالة.\n\n— — —\n\nسلاڤ {الاسم} 🌷\nدەمەکێ درێژ ژ دویماهیک سەرەدانا تە بۆ کلینیکا د. سليم اندراوس یا ددانان بوری. ئەم ئامۆژگاریێ دکەین هەر 6 هەیڤان جارەکێ پشکنینا ددانان بکەی، دا ساخلەمیا ددانێن تە بهێتە پاراستن و هەر کێشەیەک زوو بهێتە دیتن.\nبۆ ڕاگرتنا دەمەکی ڤێ نامەیێ بەرسڤ بدە.\n\nعيادة د. سليم اندراوس — دهوك | کلینیکا د. سليم اندراوس — دهۆک",
+  offer: "مرحبًا {الاسم} 🌟\nيسرّ عيادة د. سليم اندراوس لطب الأسنان إعلامكم بعرض خاص: [اكتب العرض هنا بالعربي]\nللحجز ردّ على هذه الرسالة.\n\n— — —\n\nسلاڤ {الاسم} 🌟\nکلینیکا د. سليم اندراوس ئۆفەرەکا تایبەت پێشکێش دکەت: [ئۆفەرێ ل ڤێرە بە کوردی بنڤیسە]\nبۆ ڕاگرتنا دەمەکی ڤێ نامەیێ بەرسڤ بدە.\n\nعيادة د. سليم اندراوس — دهوك | کلینیکا د. سليم اندراوس — دهۆک",
+  news: "مرحبًا {الاسم} 👋\nنودّ إعلامكم بـ: [اكتب الخبر أو التحديث بالعربي]\n\n— — —\n\nسلاڤ {الاسم} 👋\nدڤێت ئاگەهداریێ بدەینە تە: [ڤێرە بە کوردی بنڤیسە]\n\nعيادة د. سليم اندراوس — دهوك | کلینیکا د. سليم اندراوس — دهۆک",
 };
 async function showBroadcast() {
   current = "bc"; $("list").onclick = null; $("pats").hidden = false; $("title").textContent = "📣 رسائل للمرضى"; $("count").textContent = ""; $("note").textContent = "";
@@ -1073,7 +1073,7 @@ function sheetHTML(o) {
     + (o.money ? `<td>${x.hasMoney ? amt(x.paid_iqd, x.paid_usd) : "—"}</td><td>${x.hasMoney ? amt(x.due_iqd, x.due_usd) : "—"}</td>` : "") + `</tr>`).join("");
   const qr = o.qr ? ($("qr")?.innerHTML || "") : "";
   const imgs = o.imgs ? cardFiles : [];
-  return `<div class="rp-top"><div><h1>عيادة د. سليم أندراوس لطب الأسنان</h1><small>${LH.doc}</small><small>تقرير مريض</small><div class="lhc" style="display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11px;color:#33405e;margin-top:4px">${lhContact()}</div></div><div style="text-align:left"><small>تاريخ التقرير</small><b dir="ltr">${today}</b></div></div>
+  return `<div class="rp-top"><div><h1>عيادة د. سليم اندراوس لطب الأسنان</h1><small>${LH.doc}</small><small>تقرير مريض</small><div class="lhc" style="display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11px;color:#33405e;margin-top:4px">${lhContact()}</div></div><div style="text-align:left"><small>تاريخ التقرير</small><b dir="ltr">${today}</b></div></div>
     <div class="rp-pt"><div><p class="rp-name">${esc(p.name)}</p><div class="rp-grid">
       <div><span>رقم البطاقة: </span>DSA-P-${p.no}${p.card_no ? " · ورقية " + esc(p.card_no) : ""}</div><div><span>الهاتف: </span><bdi dir="ltr">${esc(p.phones.join(" · ")) || "—"}</bdi></div>
       <div><span>أول زيارة: </span>${vdays[0] || "—"}</div><div><span>آخر زيارة: </span>${vdays[vdays.length - 1] || "—"}</div>
@@ -1209,7 +1209,7 @@ function renderCard(editing) {
         <label class="wide">ملاحظات / الحالة الطبية<textarea id="eNotes" rows="2">${esc(p.notes || "")}</textarea></label></div>
         <p class="note">الاسم الأصلي من التقويم: ${esc(p.auto_name)}${p.auto_phones.length ? " · الهواتف من التقويم: " + esc(p.auto_phones.join("، ")) : ""}. اترك الحقل فارغًا للرجوع إليه.</p>`
     : (p.notes || p.card_no ? `<p class="note" style="color:var(--navy)">${p.notes ? "📝 " + esc(p.notes) : ""}</p>` : "");
-  $("list").innerHTML = `<div class="pcard"><div class="printhead"><b>عيادة د. سليم أندراوس لطب الأسنان — دهوك</b><span>تقرير مريض · طُبع <bdi dir="ltr">${new Date(Date.now() + 180 * 60000).toISOString().slice(0, 10)}</bdi></span><div class="lhc" style="flex-basis:100%">${lhContact()}</div></div><div class="phead"><div class="qr" id="qr" title="امسح للوصول إلى البطاقة"></div>
+  $("list").innerHTML = `<div class="pcard"><div class="printhead"><b>عيادة د. سليم اندراوس لطب الأسنان — دهوك</b><span>تقرير مريض · طُبع <bdi dir="ltr">${new Date(Date.now() + 180 * 60000).toISOString().slice(0, 10)}</bdi></span><div class="lhc" style="flex-basis:100%">${lhContact()}</div></div><div class="phead"><div class="qr" id="qr" title="امسح للوصول إلى البطاقة"></div>
       <div class="no">DSA-P-${p.no}${p.card_no ? " · بطاقة ورقية " + esc(p.card_no) : ""}</div><h3>${esc(p.name)}</h3>
       <div class="meta"><span>📞 ${phones}</span><span>أول زيارة ${vdays[0] || ""}</span><span>آخر زيارة ${vdays[vdays.length - 1] || ""}</span>${p.edited_at ? `<span>✏️ آخر تعديل ${p.edited_at.slice(0, 10)}</span>` : ""}</div></div>
     <div class="pbody">

@@ -50,16 +50,16 @@ export const OTHER_LINKS: { name: string; handle: string; url: string }[] = [
 
 export const SOCIAL_INDEX = {
   name: T("Social media", "مواقع التواصل", "تۆڕێن جڤاکی"),
-  title: T("Dr. Saleem Andraws Dental Clinic on Social Media | Duhok", "عيادة د. سليم أندراوس على مواقع التواصل | دهوك", "کلینیکا د. سليم ئەندراوس ل سەر تۆڕێن جڤاکی | دهوک"),
+  title: T("Dr. Saleem Andraws Dental Clinic on Social Media | Duhok", "عيادة د. سليم اندراوس على مواقع التواصل | دهوك", "کلینیکا د. سليم اندراوس ل سەر تۆڕێن جڤاکی | دهوک"),
   description: T(
     "See our Instagram, Facebook, TikTok, YouTube and Snapchat inside the website: real cases, clinic news and dental tips from Dr. Saleem Andraws Dental Clinic in Duhok.",
-    "شاهد إنستغرام وفيسبوك وتيك توك ويوتيوب وسناب شات داخل الموقع: حالات حقيقية وأخبار العيادة ونصائح الأسنان من عيادة د. سليم أندراوس في دهوك.",
-    "ئینستاگرام، فەیسبووک، تیکتۆک، یووتیووب و سناپچاتا مە د ناڤ ماڵپەڕی دا ببینە: حالەتێن ڕاستەقینە، هەوالێن کلینیکێ و شیرەتێن ددانان ژ کلینیکا د. سليم ئەندراوس ل دهوکێ.",
+    "شاهد إنستغرام وفيسبوك وتيك توك ويوتيوب وسناب شات داخل الموقع: حالات حقيقية وأخبار العيادة ونصائح الأسنان من عيادة د. سليم اندراوس في دهوك.",
+    "ئینستاگرام، فەیسبووک، تیکتۆک، یووتیووب و سناپچاتا مە د ناڤ ماڵپەڕی دا ببینە: حالەتێن ڕاستەقینە، هەوالێن کلینیکێ و شیرەتێن ددانان ژ کلینیکا د. سليم اندراوس ل دهوکێ.",
   ),
 };
 
 export const socialTitle = (s: SocialInfo): L3 => T(
   `${s.name} – Dr. Saleem Andraws Dental Clinic, Duhok`,
-  `${s.name} – عيادة د. سليم أندراوس، دهوك`,
-  `${s.name} – کلینیکا د. سليم ئەندراوس، دهوک`,
+  `${s.name} – عيادة د. سليم اندراوس، دهوك`,
+  `${s.name} – کلینیکا د. سليم اندراوس، دهوک`,
 );
