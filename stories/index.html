@@ -25,33 +25,33 @@
 <body>
 <main id="main" class="wrap">
   <section style="padding-top:24px">
-    <span class="eyebrow" data-i18n="sTitle"></span>
-    <h1 data-i18n="sTitle"></h1>
-    <p class="lead" data-i18n="sLead"></p>
+    <span class="eyebrow" data-i18n="sTitle">تجارب الأهالي</span>
+    <h1 data-i18n="sTitle">تجارب الأهالي</h1>
+    <p class="lead" data-i18n="sLead">تجارب أهالٍ آخرين مع أطفالهم، وصعوبات قد تشبه ما تمرّون به، وما ساعدهم. تُنشر النصوص بعد مراجعة الدكتورة، دون أسماء أو تفاصيل تعرّف بصاحبها.</p>
     <div class="stories-list" id="stories-list"><p class="small-note">…</p></div>
   </section>
   <section id="share">
-    <span class="eyebrow" data-i18n="shEyebrow"></span>
-    <h2 data-i18n="shTitle"></h2>
-    <p class="lead" data-i18n="shLead"></p>
+    <span class="eyebrow" data-i18n="shEyebrow">شاركونا</span>
+    <h2 data-i18n="shTitle">اكتبوا تجربتكم</h2>
+    <p class="lead" data-i18n="shLead">ما تكتبونه يُراجَع من الدكتورة قبل النشر، ولا يظهر على الموقع إلا بعد موافقتها.</p>
     <form class="card share-form" id="share-form" onsubmit="return false">
-      <label for="sh-name" data-i18n="shName"></label>
+      <label for="sh-name" data-i18n="shName">اسمكم (اختياري)</label>
       <input type="text" id="sh-name" name="name" maxlength="60" autocomplete="given-name">
-      <label for="sh-age" data-i18n="shAge"></label>
+      <label for="sh-age" data-i18n="shAge">عمر الطفل</label>
       <select id="sh-age" name="age">
-        <option value="" data-i18n="shA0"></option>
-        <option value="under3" data-i18n="shA1"></option><option value="3-6" data-i18n="shA2"></option><option value="7-12" data-i18n="shA3"></option><option value="13-18" data-i18n="shA4"></option><option value="over18" data-i18n="shA5"></option><option value="private" data-i18n="shA6"></option>
+        <option value="" data-i18n="shA0">اختر</option>
+        <option value="under3" data-i18n="shA1">أقل من 3 سنوات</option><option value="3-6" data-i18n="shA2">من 3 إلى 6 سنوات</option><option value="7-12" data-i18n="shA3">من 7 إلى 12 سنة</option><option value="13-18" data-i18n="shA4">من 13 إلى 18 سنة</option><option value="over18" data-i18n="shA5">أكبر من 18 سنة</option><option value="private" data-i18n="shA6">أفضّل عدم الذكر</option>
       </select>
-      <label for="sh-text" data-i18n="shText"></label>
-      <textarea id="sh-text" name="text" rows="6" minlength="20" maxlength="2000" required data-i18n-ph="shTextPh"></textarea>
-      <label class="share-consent"><input type="checkbox" id="sh-anon" name="anon"> <span data-i18n="shAnon"></span></label>
-      <label class="share-consent"><input type="checkbox" id="sh-consent" name="consent"> <span data-i18n="shConsent"></span></label>
+      <label for="sh-text" data-i18n="shText">اكتبوا تجربتكم أو ما تعانونه مع طفلكم</label>
+      <textarea id="sh-text" name="text" rows="6" minlength="20" maxlength="2000" required="" data-i18n-ph="shTextPh" placeholder="مثلًا: ما الذي تلاحظونه؟ وما الذي جرّبتموه؟ وكيف تشعرون؟"></textarea>
+      <label class="share-consent"><input type="checkbox" id="sh-anon" name="anon"> <span data-i18n="shAnon">أرغب في إخفاء هويتي: لن يظهر اسمي ولا عمر طفلي مع التجربة</span></label>
+      <label class="share-consent"><input type="checkbox" id="sh-consent" name="consent"> <span data-i18n="shConsent">أوافق على نشر ما أكتبه على الموقع بعد مراجعته، دون أي بيانات تعرّف بي.</span></label>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <p class="small-note" data-i18n="shNote"></p>
-      <p class="share-err" id="share-err" role="alert" hidden></p>
-      <p class="share-ok" id="share-ok" role="status" hidden></p>
-      <p class="share-emerg" data-i18n="shEmerg"></p>
-      <div class="btns"><button type="button" class="btn primary" id="share-send"><span data-i18n="shSend"></span></button></div>
+      <p class="small-note" data-i18n="shNote">لا نعرض رقم هاتفكم أو بياناتكم الشخصية. تُحفظ التجربة للمراجعة فقط.</p>
+      <p class="share-err" id="share-err" role="alert" hidden=""></p>
+      <p class="share-ok" id="share-ok" role="status" hidden=""></p>
+      <p class="share-emerg" data-i18n="shEmerg">إذا كان طفلكم في خطر الآن، لا تنتظروا النشر أو الرد: اتصلوا بالطوارئ أو توجّهوا إلى أقرب مستشفى.</p>
+      <div class="btns"><button type="button" class="btn primary" id="share-send"><span data-i18n="shSend">أرسل التجربة</span></button></div>
     </form>
   </section>
 </main>
