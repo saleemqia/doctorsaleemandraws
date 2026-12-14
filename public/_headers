@@ -1,0 +1,7 @@
+# Security headers for the public site's static files (/clinic sets its own stricter headers in functions/clinic/_middleware.ts).
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), payment=(), usb=(), camera=(self)

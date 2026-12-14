@@ -6,6 +6,9 @@ import {
   patientPinHash,
   patientPinToken,
   patientPinUnlocked,
+  pinFailed,
+  pinLockedMinutes,
+  pinPassed,
   pinUnlocked,
   setPatientPin,
 } from "../../../lib/clinic";
@@ -41,8 +44,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   if (!(await patientPinHash(env))) return json({ ok: false, setup: true, error: "لم تُضبط كلمة مرور بطاقات المرضى بعد" }, 503);
+  const locked = await pinLockedMinutes(env, "patients");
+  if (locked) return json({ ok: false, error: `محاولات خاطئة كثيرة. حاول بعد ${locked} دقيقة.` }, 429);
   const token = await patientPinCheck(env, password);
+  if (token) await pinPassed(env, "patients");
   if (!token) {
+    await pinFailed(env, "patients");
     await new Promise((resolve) => setTimeout(resolve, 1000));
     return json({ ok: false, error: "كلمة المرور غير صحيحة" }, 403);
   }

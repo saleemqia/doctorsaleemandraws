@@ -1,11 +1,11 @@
 // "Sign in with Google" for /clinic (owner and staff). Google checks the person; we check the email is on the allowed list.
 // Only the public client ID is used here (no secret): the browser gets an ID token from Google, the server verifies it.
 // A successful sign-in creates a normal clinic session key (random), stored as its SHA-256 in clinic_keys with label "google:<email>".
-import { COOKIE, Env, sha256 } from "./clinic";
+import { COOKIE, Env, GOOGLE_SESSION_DAYS, sha256 } from "./clinic";
 
 export const GOOGLE_CLIENT_ID = "60543628402-2ea083dcmpnu2kjq7miakokuoh182fi0.apps.googleusercontent.com";
 const OWNER = "dr.saleemo@gmail.com";
-export const SESSION_DAYS = 60;
+export const SESSION_DAYS = GOOGLE_SESSION_DAYS;
 
 const norm = (e: string) => e.trim().toLowerCase();
 
@@ -26,7 +26,7 @@ export async function setAllowedEmails(env: Env, list: string[]) {
 }
 
 export async function sessions(env: Env) {
-  const r = await env.DB.prepare("SELECT label, COUNT(*) n, MAX(created_at) last FROM clinic_keys WHERE label LIKE 'google:%' GROUP BY label").all<{ label: string; n: number; last: string }>();
+  const r = await env.DB.prepare("SELECT label, COUNT(*) n, MAX(created_at) last FROM clinic_keys WHERE label LIKE 'google:%' AND created_at >= datetime('now', ?) GROUP BY label").bind(`-${SESSION_DAYS} days`).all<{ label: string; n: number; last: string }>();
   return (r.results || []).map((x) => ({ email: x.label.slice(7), n: x.n, last: x.last }));
 }
 
@@ -53,7 +53,11 @@ export async function verifyGoogle(env: Env, idToken: string): Promise<{ email?:
 export async function newSession(env: Env, email: string): Promise<string> {
   const b = crypto.getRandomValues(new Uint8Array(32));
   const key = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
-  await env.DB.prepare("INSERT INTO clinic_keys (hash, label) VALUES (?, ?)").bind(await sha256(key), "google:" + email).run();
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO clinic_keys (hash, label) VALUES (?, ?)").bind(await sha256(key), "google:" + email),
+    // Expired Google sessions no longer open the page; remove them so the 👥 list stays true.
+    env.DB.prepare("DELETE FROM clinic_keys WHERE label LIKE 'google:%' AND created_at < datetime('now', ?)").bind(`-${SESSION_DAYS} days`),
+  ]);
   return key;
 }
 

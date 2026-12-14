@@ -27,9 +27,47 @@ export function cookieValue(req: Request, name: string): string {
 }
 export async function keyValid(env: Env, key: string): Promise<boolean> {
   if (!key || key.length < 20) return false;
-  const row = await env.DB.prepare("SELECT 1 FROM clinic_keys WHERE hash = ?").bind(await sha256(key)).first();
+  // Google sign-in sessions also end on the server after GOOGLE_SESSION_DAYS, not only when the browser drops the cookie.
+  const row = await env.DB.prepare(
+    `SELECT 1 FROM clinic_keys WHERE hash = ? AND (label IS NULL OR label NOT LIKE 'google:%' OR created_at >= datetime('now', ?))`,
+  ).bind(await sha256(key), `-${GOOGLE_SESSION_DAYS} days`).first();
   return !!row;
 }
+export const GOOGLE_SESSION_DAYS = 60;
+
+/* ---------- unlock cookies carry their own expiry ----------
+   Cookie value "<expiry ms>.<sha256(prefix|stored hash|expiry)>": a copied cookie stops working when its time is up,
+   and changing the PIN ends every unlock. */
+async function timedToken(prefix: string, hash: string, ms: number): Promise<string> {
+  const exp = Date.now() + ms;
+  return exp + "." + (await sha256(prefix + "|" + hash + "|" + exp));
+}
+async function timedTokenOk(prefix: string, hash: string, cookie: string): Promise<boolean> {
+  const m = cookie.match(/^(\d{13})\.([0-9a-f]{64})$/);
+  if (!hash || !m || +m[1] < Date.now()) return false;
+  return m[2] === (await sha256(prefix + "|" + hash + "|" + m[1]));
+}
+
+/* ---------- wrong-PIN lock ----------
+   After MAX_TRIES wrong PINs within LOCK_MINUTES, that PIN is refused for LOCK_MINUTES (kept in clinic_settings 'tries_<kind>'). */
+const MAX_TRIES = 5, LOCK_MINUTES = 15;
+type Tries = { n: number; t: number };
+async function readTries(env: Env, kind: string): Promise<Tries> {
+  const v = (await env.DB.prepare("SELECT value FROM clinic_settings WHERE key = ?").bind("tries_" + kind).first<{ value: string }>())?.value;
+  try { const o = JSON.parse(v || "") as Tries; if (Date.now() - o.t < LOCK_MINUTES * 60000) return o; } catch { /* none */ }
+  return { n: 0, t: Date.now() };
+}
+/** Minutes left on the lock, or 0 when a try is allowed. */
+export async function pinLockedMinutes(env: Env, kind: "owner" | "patients"): Promise<number> {
+  const o = await readTries(env, kind);
+  return o.n >= MAX_TRIES ? Math.max(1, Math.ceil((o.t + LOCK_MINUTES * 60000 - Date.now()) / 60000)) : 0;
+}
+export async function pinFailed(env: Env, kind: "owner" | "patients"): Promise<void> {
+  const o = await readTries(env, kind);
+  await setSetting(env, "tries_" + kind, JSON.stringify({ n: o.n + 1, t: o.n ? o.t : Date.now() }));
+}
+export const pinPassed = (env: Env, kind: "owner" | "patients") =>
+  env.DB.prepare("DELETE FROM clinic_settings WHERE key = ?").bind("tries_" + kind).run();
 
 /* ---------- second lock: financial records and spreadsheet access need the owner's PIN ----------
    Only sha256("fin:" + PIN) is stored, in clinic_settings 'fin_pin'. Unlocking sets a short-lived cookie. */
@@ -39,7 +77,7 @@ export const PIN_MINUTES = 30;
 async function pinHash(env: Env): Promise<string> {
   return (await env.DB.prepare("SELECT value FROM clinic_settings WHERE key = 'fin_pin'").first<{ value: string }>())?.value || "";
 }
-export const pinToken = (hash: string) => sha256("finok|" + hash);
+export const pinToken = (hash: string) => timedToken("finok", hash, PIN_MINUTES * 60000);
 export async function pinCheck(env: Env, pin: string): Promise<string> {   // the cookie value, or "" if wrong
   const h = await pinHash(env);
   if (!h || !/^\d{4,8}$/.test(pin) || (await sha256("fin:" + pin)) !== h) return "";
@@ -47,7 +85,7 @@ export async function pinCheck(env: Env, pin: string): Promise<string> {   // th
 }
 export async function pinUnlocked(env: Env, req: Request): Promise<boolean> {
   const c = cookieValue(req, PIN_COOKIE); if (!c) return false;
-  const h = await pinHash(env); return !!h && c === (await pinToken(h));
+  return timedTokenOk("finok", await pinHash(env), c);
 }
 /** Appointments and patient cards stay open. The PIN protects accounts and spreadsheet access. */
 export function needsPin(url: URL, method: string): boolean {
@@ -63,7 +101,7 @@ export const PATIENT_PIN_HOURS = 8;
 export async function patientPinHash(env: Env): Promise<string> {
   return (await env.DB.prepare("SELECT value FROM clinic_settings WHERE key = 'patient_pin'").first<{ value: string }>())?.value || "";
 }
-export const patientPinToken = (hash: string) => sha256("patients-ok|" + hash);
+export const patientPinToken = (hash: string) => timedToken("patients-ok", hash, PATIENT_PIN_HOURS * 3600000);
 export async function patientPinCheck(env: Env, password: string): Promise<string> {
   const stored = await patientPinHash(env);
   if (!stored || !/^\d{4,12}$/.test(password) || (await sha256("patients:" + password)) !== stored) return "";
@@ -80,8 +118,7 @@ export async function setPatientPin(env: Env, password: string): Promise<boolean
 export async function patientPinUnlocked(env: Env, req: Request): Promise<boolean> {
   const cookie = cookieValue(req, PATIENT_PIN_COOKIE);
   if (!cookie) return false;
-  const stored = await patientPinHash(env);
-  return !!stored && cookie === (await patientPinToken(stored));
+  return timedTokenOk("patients-ok", await patientPinHash(env), cookie);
 }
 export function needsPatientPin(url: URL): boolean {
   const path = url.pathname.replace(/\/+$/, "");

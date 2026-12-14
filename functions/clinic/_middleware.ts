@@ -4,7 +4,8 @@
 import { COOKIE, Env, cookieValue, keyValid, needsPatientPin, needsPin, patientPinHash, patientPinUnlocked, pinUnlocked, sha256 } from "../../lib/clinic";
 import { GOOGLE_CLIENT_ID, newSession, sessionCookie, verifyGoogle } from "../../lib/googleLogin";
 
-const PRIVATE = { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
+const PRIVATE = { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer",
+  "X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff" };
 
 const denied = () => new Response(
   `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex">

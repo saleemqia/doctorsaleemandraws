@@ -1,5 +1,15 @@
 # Change log
 
+## 2026-12-14 — Safer /clinic sign-in and PIN, security headers on the public site
+
+- Google sign-in sessions now end on the server after 60 days (before, only the browser cookie expired), and expired ones are removed at the next sign-in and left out of the 👥 list.
+- Owner PIN and patient-card password: after 5 wrong tries in 15 minutes, that lock refuses further tries for 15 minutes (message in Arabic). Unlock cookies now carry their own expiry and signature, so a copied cookie stops working after 30 minutes (PIN) or 8 hours (patient cards). Existing unlocks end once; the owner enters the PIN again.
+- /clinic responses also send X-Frame-Options DENY and X-Content-Type-Options nosniff.
+- New `public/_headers`: HSTS, nosniff, X-Frame-Options SAMEORIGIN, Referrer-Policy and a Permissions-Policy for the public site.
+- Files: `lib/clinic.ts`, `lib/googleLogin.ts`, `functions/clinic/_middleware.ts`, `functions/clinic/api/pin.ts`, `functions/clinic/api/patient-pin.ts`, `public/_headers`, `docs/clinic-website-guide.md`. Base 4ed7476.
+- Verified locally with `wrangler pages dev` and a test database: key sign-in 200, 61-day-old Google session 401, 6th wrong PIN 429, correct PIN after reset unlocks, old-style and expired cookies refused, payments 403 without PIN. Type errors and lint warnings unchanged from before; `vite build` passes.
+- Rollback: revert this commit; no database migration (the `tries_*` rows in clinic_settings can be deleted).
+
 ## 2026-11-19 — Outlook appointments go to the accounts automatically
 
 - Once an Outlook appointment's start time passes, the visit is added once to the payments list and the 2026 Google sheet (name, date, treatment, phone; money empty). Runs in the background whenever the clinic page loads appointments, up to 4 visits per run. Starts from 2026-11-19; older visits are not added.
