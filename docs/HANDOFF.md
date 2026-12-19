@@ -44,7 +44,7 @@ Add more in Cloudflare → doctorsaleem.com → Email → Email Routing → Rout
 Site emails are configured in `src/config/clinic.ts` (`EMAILS`, `EMAIL_LABELS`).
 
 ## 4. Social accounts (shown inside the site at `/social/...`)
-- Instagram @dr.saleemandraws, Facebook "Diamond Dental Duhok" (doctor.saleem.diamond.dental.duhok), TikTok @salandhana, YouTube video edq1-loT6As, Snapchat doctor.saleem, Telegram @CHercules130, LinkedIn saleem-andraws-hana-71a71377.
+- Instagram @dr.saleemandraws, Facebook "Diamond Dental Duhok" (doctor.saleem.diamond.dental.duhok), TikTok @doctorsaleem.84, YouTube video edq1-loT6As, Snapchat doctor.saleem, Telegram @CHercules130, LinkedIn saleem-andraws-hana-71a71377.
 - Config: `src/config/social.ts`. TikTok blocks profile embeds; put video IDs in `videos: []` to play them on the page.
 
 ## 5. Features (what is built)

@@ -27,7 +27,7 @@ export const SOCIALS: SocialInfo[] = [
     text: T("News from the clinic, offers and dental tips on our Facebook page.", "أخبار العيادة والعروض ونصائح العناية بالأسنان على صفحتنا في فيسبوك.", "هەوالێن کلینیکێ، ئۆفەر و شیرەتێن ددانان ل سەر پەڕا مە یا فەیسبووکێ."),
   },
   {
-    slug: "tiktok", name: "TikTok", handle: "@salandhana", url: "https://www.tiktok.com/@salandhana", color: "#111111", embed: "tiktok", videos: [],
+    slug: "tiktok", name: "TikTok", handle: "@doctorsaleem.84", url: "https://www.tiktok.com/@doctorsaleem.84", color: "#111111", embed: "tiktok", videos: [],
     text: T("Short videos from Dr. Saleem.", "فيديوهات قصيرة من د. سليم.", "ڤیدیۆیێن کورت ژ د. سليم."),
   },
   {
